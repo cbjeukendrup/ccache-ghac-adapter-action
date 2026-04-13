@@ -18,7 +18,7 @@ runs:
   using: "composite"
   steps:
     - name: "Get latest ccache release"
-      uses: actions/github-script@v8
+      uses: actions/github-script@v9
       id: get_ccache_release
       with:
         script: |
@@ -83,7 +83,7 @@ runs:
         ccache --version
 
     - name: "Get latest ccache-ghac-adapter release"
-      uses: actions/github-script@v8
+      uses: actions/github-script@v9
       id: get_adapter_release
       with:
         script: |
@@ -145,7 +145,7 @@ runs:
         echo "CCACHE_REMOTE_STORAGE=http://localhost:$CCACHE_GHAC_ADAPTER_PORT" >> $GITHUB_ENV
 
     - name: Prepare environment for ccache-ghac-adapter
-      uses: actions/github-script@v8
+      uses: actions/github-script@v9
       with:
         script: |
           core.exportVariable('ACTIONS_CACHE_URL', process.env.ACTIONS_CACHE_URL || '');
